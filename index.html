@@ -14,6 +14,9 @@
 
   <!-- Основные стили -->
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- JavaScript (defer: код запускается после загрузки HTML) -->
+  <script src="js/common.js" defer></script>
 </head>
 
 <body>
@@ -23,22 +26,24 @@
     <div class="container header-inner">
       <a class="logo" href="index.html">🦉 LingoUp</a>
 
-      <!-- Бургер-меню для мобильных (работает на checkbox без JS) -->
-      <input class="burger-checkbox" type="checkbox" id="burger">
-      <label class="burger" for="burger" aria-label="Открыть меню">
-        <span></span><span></span><span></span>
-      </label>
-
       <nav class="nav" aria-label="Основная навигация">
         <ul class="nav-list">
           <li><a class="nav-link active" href="index.html">Главная</a></li>
           <li><a class="nav-link" href="courses.html">Курсы</a></li>
           <li><a class="nav-link" href="contacts.html">Контакты</a></li>
-        <li><a class="nav-link" href="practice.html">Практика</a></li>
+          <li><a class="nav-link" href="practice.html">Практика</a></li>
         </ul>
       </nav>
 
       <a class="header-action" href="contacts.html">Записаться →</a>
+
+      <!-- Кнопка смены темы (R2, js/common.js) -->
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button>
+
+      <!-- Бургер-меню для телефона (R1, js/common.js) -->
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 

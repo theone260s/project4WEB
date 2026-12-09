@@ -14,6 +14,10 @@
 
   <!-- Основные стили -->
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- JavaScript (defer: код запускается после загрузки HTML) -->
+  <script src="js/common.js" defer></script>
+  <script src="js/practice.js" defer></script>
 </head>
 
 <body>
@@ -22,12 +26,6 @@
   <header class="header">
     <div class="container header-inner">
       <a class="logo" href="index.html">🦉 LingoUp</a>
-
-      <!-- Бургер-меню для мобильных (работает на checkbox без JS) -->
-      <input class="burger-checkbox" type="checkbox" id="burger">
-      <label class="burger" for="burger" aria-label="Открыть меню">
-        <span></span><span></span><span></span>
-      </label>
 
       <nav class="nav" aria-label="Основная навигация">
         <ul class="nav-list">
@@ -39,6 +37,14 @@
       </nav>
 
       <a class="header-action" href="contacts.html">Записаться →</a>
+
+      <!-- Кнопка смены темы (R2, js/common.js) -->
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button>
+
+      <!-- Бургер-меню для телефона (R1, js/common.js) -->
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 
@@ -92,7 +98,7 @@
             <label class="quiz-option" for="a1q32"><input type="radio" id="a1q32" data-correct="true" name="a1q3"> Книга</label>
             <label class="quiz-option" for="a1q33"><input type="radio" id="a1q33" name="a1q3"> Школа</label>
           </fieldset>
-          <button class="button quiz-check" type="button" onclick="checkQuiz('a1')">Проверить ответы ✓</button>
+          <button class="button quiz-check" type="button" data-level="a1">Проверить ответы ✓</button>
           <p class="quiz-result" id="result-a1" role="status" aria-live="polite"></p>
         </div>
       </div>
@@ -121,7 +127,7 @@
             <label class="quiz-option" for="b1q32"><input type="radio" id="b1q32" name="b1q3"> staying</label>
             <label class="quiz-option" for="b1q33"><input type="radio" id="b1q33" data-correct="true" name="b1q3"> will stay</label>
           </fieldset>
-          <button class="button quiz-check" type="button" onclick="checkQuiz('b1')">Проверить ответы ✓</button>
+          <button class="button quiz-check" type="button" data-level="b1">Проверить ответы ✓</button>
           <p class="quiz-result" id="result-b1" role="status" aria-live="polite"></p>
         </div>
       </div>
@@ -150,7 +156,7 @@
             <label class="quiz-option" for="c1q32"><input type="radio" id="c1q32" data-correct="true" name="c1q3"> be</label>
             <label class="quiz-option" for="c1q33"><input type="radio" id="c1q33" name="c1q3"> was</label>
           </fieldset>
-          <button class="button quiz-check" type="button" onclick="checkQuiz('c1')">Проверить ответы ✓</button>
+          <button class="button quiz-check" type="button" data-level="c1">Проверить ответы ✓</button>
           <p class="quiz-result" id="result-c1" role="status" aria-live="polite"></p>
         </div>
       </div>
@@ -194,40 +200,6 @@
     <div class="container copyright">© 2026 LingoUp. Учебный проект. Контакты и цены демонстрационные.</div>
   </footer>
 
-  <script>
-    // Проверяет три вопроса выбранного уровня.
-    function checkQuiz(level) {
-      const section = document.getElementById('test-' + level);
-      const questions = section.querySelectorAll('.quiz-question');
-      let score = 0;
-      let answered = 0;
-
-      questions.forEach(function(question) {
-        const selected = question.querySelector('input[type="radio"]:checked');
-        const correct = question.querySelector('input[data-correct="true"]');
-        const options = question.querySelectorAll('.quiz-option');
-
-        options.forEach(function(option) {
-          option.classList.remove('correct-answer', 'wrong-answer');
-        });
-
-        if (selected) {
-          answered++;
-          if (selected === correct) {
-            score++;
-          } else {
-            selected.closest('label').classList.add('wrong-answer');
-          }
-        }
-        correct.closest('label').classList.add('correct-answer');
-      });
-
-      const result = document.getElementById('result-' + level);
-      result.textContent = 'Результат: ' + score + ' из 3. ' +
-        (answered < 3 ? 'Не отвечено на вопросов: ' + (3 - answered) + '.' :
-        score === 3 ? 'Отлично! Все ответы верные!' : 'Посмотри выделенные ответы и попробуй ещё раз.');
-    }
-  </script>
 </body>
 
 </html>

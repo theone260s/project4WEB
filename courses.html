@@ -14,6 +14,11 @@
 
   <!-- Основные стили -->
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- JavaScript (defer: код запускается после загрузки HTML) -->
+  <script src="js/common.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/courses.js" defer></script>
 </head>
 
 <body>
@@ -23,22 +28,24 @@
     <div class="container header-inner">
       <a class="logo" href="index.html">🦉 LingoUp</a>
 
-      <!-- Бургер-меню для мобильных (работает на checkbox без JS) -->
-      <input class="burger-checkbox" type="checkbox" id="burger">
-      <label class="burger" for="burger" aria-label="Открыть меню">
-        <span></span><span></span><span></span>
-      </label>
-
       <nav class="nav" aria-label="Основная навигация">
         <ul class="nav-list">
           <li><a class="nav-link" href="index.html">Главная</a></li>
           <li><a class="nav-link active" href="courses.html">Курсы</a></li>
           <li><a class="nav-link" href="contacts.html">Контакты</a></li>
-        <li><a class="nav-link" href="practice.html">Практика</a></li>
+          <li><a class="nav-link" href="practice.html">Практика</a></li>
         </ul>
       </nav>
 
       <a class="header-action" href="contacts.html">Записаться →</a>
+
+      <!-- Кнопка смены темы (R2, js/common.js) -->
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Сменить тему">🌙</button>
+
+      <!-- Бургер-меню для телефона (R1, js/common.js) -->
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 
@@ -50,6 +57,43 @@
         <span class="eyebrow">Твой путь к английскому</span>
         <h1>Наши курсы</h1>
         <p>Выбери уровень и двигайся к своей цели шаг за шагом.</p>
+      </div>
+    </section>
+
+    <!-- Каталог курсов: карточки создаёт JavaScript из массива в js/data.js (R3) -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <h2 class="section-title">Каталог курсов</h2>
+
+        <!-- Панель управления: поиск, фильтр по уровню, сортировка -->
+        <div class="catalog-controls">
+          <label class="visually-hidden" for="course-search">Поиск курса</label>
+          <input class="catalog-search" id="course-search" type="search" placeholder="🔍 Найти курс, например «IELTS»">
+
+          <div class="filter-buttons" id="filter-buttons">
+            <button class="filter-button active" type="button" data-category="all">Все</button>
+            <button class="filter-button" type="button" data-category="beginner">Начальный</button>
+            <button class="filter-button" type="button" data-category="intermediate">Средний</button>
+            <button class="filter-button" type="button" data-category="advanced">Продвинутый</button>
+          </div>
+
+          <label class="visually-hidden" for="course-sort">Сортировка</label>
+          <select class="catalog-sort" id="course-sort">
+            <option value="default">Без сортировки</option>
+            <option value="price-asc">Цена: сначала дешевле</option>
+            <option value="price-desc">Цена: сначала дороже</option>
+            <option value="name-asc">Название: А → Я</option>
+            <option value="name-desc">Название: Я → А</option>
+          </select>
+        </div>
+
+        <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
+
+        <!-- Сюда JavaScript добавит карточки -->
+        <div class="cards" id="course-list"></div>
+
+        <!-- Сообщение, когда ничего не найдено (скрыто классом hidden) -->
+        <p class="empty-message hidden" id="empty-message">😕 Курсы не найдены. Попробуй другой запрос или уровень.</p>
       </div>
     </section>
 
